@@ -30,7 +30,7 @@ Fichier / Rôle
 Prérequis : [Docker](https://docs.docker.com/get-docker/) installé.
 
 ```bash
-git clone https://github.com/<votre-utilisateur>/ue19-lab-05.git
+git clone https://github.com/Adrien231/ue19-lab-05.git
 cd ue19-lab-05
 docker build -t joke-app .
 docker run --rm joke-app
