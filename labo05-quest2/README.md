@@ -21,9 +21,9 @@ Why did the scarecrow win an award?
 ## Structure du projet
 
 Fichier / Rôle                                              
-`app.py` / Programme qui interroge l'API et affiche la blague
-`requirements.txt` / Dépendances Python
-`Dockerfile` / Construction de l'image du conteneur
+`app.py` / Programme qui interroge l'API et affiche la blague | 
+`requirements.txt` / Dépendances Python | 
+`Dockerfile` / Construction de l'image du conteneur | 
 
 ## Lancer avec Docker
 
