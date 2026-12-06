@@ -13,7 +13,7 @@ jobs:
   build-and-push:
     runs-on: ubuntu-latest
 
-    # Droits minimaux : lire le code et publier dans GitHub Packages
+    
     permissions:
       contents: read
       packages: write
