@@ -1,6 +1,5 @@
-name: Build et publication de l'image Docker
+name: Build, scan et publication de l'image Docker
 
-# Se déclenche à chaque modification du code sur la branche main
 on:
   push:
     branches: ["main"]
@@ -10,10 +9,9 @@ env:
   IMAGE_NAME: ${{ github.repository }}
 
 jobs:
-  build-and-push:
+  build-scan-push:
     runs-on: ubuntu-latest
 
-    # Droits minimaux : lire le code et publier dans GitHub Packages
     permissions:
       contents: read
       packages: write
@@ -22,6 +20,27 @@ jobs:
       - name: Récupération du code
         uses: actions/checkout@v4
 
+      # 1) Build local image sans publier
+      - name: Build de l'image (local)
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          load: true
+          push: false
+          tags: joke-app:scan
+
+      # 2) Scan vulnérabilités Trivy avant publication
+      - name: Scan de vulnérabilités (Trivy)
+        uses: aquasecurity/trivy-action@v0.36.0
+        with:
+          image-ref: joke-app:scan
+          format: table
+          exit-code: "1"
+          ignore-unfixed: true
+          vuln-type: os,library
+          severity: CRITICAL,HIGH
+
+      # 3) Publication si scan passé
       - name: Connexion au registre GitHub Packages (ghcr.io)
         uses: docker/login-action@v3
         with:
@@ -38,7 +57,7 @@ jobs:
             type=raw,value=latest
             type=sha
 
-      - name: Build et publication de l'image
+      - name: Publication de l'image
         uses: docker/build-push-action@v6
         with:
           context: .
